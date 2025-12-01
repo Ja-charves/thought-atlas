@@ -1,26 +1,32 @@
-<link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#020617" />
-<script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("service-worker.js");
-  }
-</script>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <title>Thought Atlas – Your Quote Vault</title>
+  <!-- IMPORTANT: mobile scaling -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#020617" />
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
+      height: 100%;
+    }
+
+    body {
       background: #020617;
       color: #e5e7eb;
       display: flex;
@@ -31,7 +37,6 @@
 
     .app {
       width: 100%;
-      max-width: 100%;     /* Full width for mobile */
       height: 100vh;
       display: flex;
       flex-direction: column;
@@ -42,19 +47,17 @@
 
     /* ===== MOODS (BACKGROUND THEMES) ===== */
 
-    /* Deep Space – default */
     .mood-deepspace {
       background: radial-gradient(circle at top, #020617 0, #020617 40%, #000000 100%);
     }
 
-    /* Aurora – teal/purple gradient */
     .mood-aurora {
-      background: radial-gradient(circle at top left, #0f172a 0, #0b1120 25%, #1d2234 55%, #020617 100%),
-                  linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      background:
+        radial-gradient(circle at top left, #0f172a 0, #0b1120 25%, #1d2234 55%, #020617 100%),
+        linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
       background-blend-mode: screen;
     }
 
-    /* Parchment – warm, for writing vibes */
     .mood-parchment {
       background: radial-gradient(circle at top, #f5f5dc 0, #fefce8 30%, #e5decf 70%, #1f2933 100%);
       color: #111827;
@@ -83,14 +86,12 @@
       color: #9ca3af;
     }
 
-   /* Ouroboros – Telegram-style tiled line art */
-.mood-ouroboros {
-  background-color: #05060a;
-  background-image:
-    /* subtle vignette so center is a bit lighter */
-    radial-gradient(circle at top, rgba(15,23,42,0.92) 0, rgba(3,7,18,1) 50%, #000000 100%),
-    /* tiled SVG pattern of light Ouroboros rings */
-    url("data:image/svg+xml;utf8,\
+    /* Ouroboros – Telegram-style tiled line art */
+    .mood-ouroboros {
+      background-color: #05060a;
+      background-image:
+        radial-gradient(circle at top, rgba(15,23,42,0.92) 0, rgba(3,7,18,1) 50%, #000000 100%),
+        url("data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'>\
   <rect width='100' height='100' fill='transparent'/>\
   <!-- main ouroboros -->\
@@ -107,16 +108,16 @@
     <path d='M11 0 A11 11 0 0 0 8 -8' fill='none' stroke='%23c7f9cc' stroke-width='1.2' stroke-linecap='round'/>\
     <path d='M8 -10 L10 -11 L9 -8 Z' fill='%23c7f9cc'/>\
   </g>\
-  <!-- tiny background dots to make it feel fuller -->\
+  <!-- tiny dots -->\
   <circle cx='10' cy='55' r='1' fill='%23c7f9cc' opacity='0.6'/>\
   <circle cx='55' cy='12' r='1' fill='%23c7f9cc' opacity='0.6'/>\
   <circle cx='90' cy='60' r='1' fill='%23c7f9cc' opacity='0.6'/>\
   <circle cx='60' cy='90' r='1' fill='%23c7f9cc' opacity='0.6'/>\
 </svg>");
-  background-repeat: no-repeat, repeat;
-  background-size: auto, 260px 260px;  /* how dense the pattern is */
-  background-position: center, center;
-}
+      background-repeat: no-repeat, repeat;
+      background-size: auto, 260px 260px;
+      background-position: center, center;
+    }
 
     /* ===== HEADER ===== */
     .header {
@@ -159,7 +160,7 @@
       font-weight: 500;
     }
 
-    /* ===== TOP TOOLBAR (SEARCH + THEMES) ===== */
+    /* ===== TOOLBAR ===== */
     .toolbar {
       padding: 8px 18px 6px;
       display: flex;
@@ -268,7 +269,7 @@
     .scroll-region {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 18px 90px;
+      padding: 12px 12px 90px;
       position: relative;
       z-index: 2;
     }
@@ -307,7 +308,7 @@
 
     .quote-card {
       position: relative;
-      max-width: 78%;
+      max-width: 92%;
       padding: 10px 12px;
       border-radius: 14px;
       font-size: 14px;
@@ -330,13 +331,13 @@
       border-radius: 999px;
       background: #38bdf8;
       top: 14px;
-      left: 38px;
+      left: 26px;
       transform: translateX(-50%);
       box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
     }
 
     .quote-item:nth-child(even) .quote-anchor {
-      left: 42px;
+      left: 26px;
     }
 
     .quote-text {
@@ -370,10 +371,6 @@
       font-size: 10px;
     }
 
-    .meta-time {
-      opacity: 0.85;
-    }
-
     .quote-actions {
       display: flex;
       align-items: center;
@@ -394,8 +391,7 @@
       opacity: 0.8;
     }
 
-    /* ===== CARD THEME VARIANTS ===== */
-
+    /* CARD THEMES */
     .cards-glass .quote-card {
       background: rgba(15, 23, 42, 0.68);
       backdrop-filter: blur(18px);
@@ -429,13 +425,13 @@
       border-color: rgba(148, 163, 184, 0.85);
     }
 
-    /* ===== COMPOSER (INPUT AREA) ===== */
+    /* ===== COMPOSER ===== */
     .composer {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 8px 16px 10px;
+      padding: 8px 12px 10px;
       border-top: 1px solid rgba(148, 163, 184, 0.3);
       background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.98));
       backdrop-filter: blur(14px);
@@ -523,28 +519,44 @@
       text-align: right;
     }
 
+    /* ===== MOBILE TWEAKS ===== */
     @media (max-width: 640px) {
+      .header {
+        padding: 10px 12px 6px;
+      }
+
+      .toolbar {
+        padding: 6px 12px 4px;
+      }
+
       .scroll-region {
-        padding: 10px 12px 94px;
+        padding: 8px 8px 90px;
       }
+
       .quote-card {
-        max-width: 88%;
+        max-width: 96%;
       }
+
       .timeline-line {
-        left: 26px;
+        left: 24px;
       }
+
       .timeline-orb {
         left: 16px;
       }
+
       .quote-anchor {
-        left: 26px;
+        left: 24px;
       }
-      .quote-item:nth-child(even) .quote-anchor {
-        left: 26px;
+
+      .composer {
+        padding: 6px 8px 10px;
       }
+
       .composer-extra {
         flex-direction: column;
       }
+
       .composer-extra input {
         width: 100%;
       }
@@ -552,14 +564,12 @@
   </style>
 </head>
 <body>
-  <div class="app mood-deepspace cards-glass" id="appRoot">
-    <!-- Timeline visual -->
+  <div class="app mood-ouroboros cards-glass" id="appRoot">
     <div class="timeline">
       <div class="timeline-line"></div>
       <div class="timeline-orb"></div>
     </div>
 
-    <!-- Header -->
     <header class="header">
       <div class="header-main">
         <div class="app-title">Thought Atlas</div>
@@ -573,7 +583,6 @@
       </div>
     </header>
 
-    <!-- Toolbar: search + themes -->
     <div class="toolbar">
       <div class="search">
         <input id="searchInput" type="text" placeholder="Search in your thoughts, authors, or tags..." />
@@ -599,7 +608,6 @@
       </div>
     </div>
 
-    <!-- Scrollable region with quotes -->
     <main class="scroll-region">
       <div id="quotesContainer" class="quote-list"></div>
       <div id="emptyState" class="empty-state" style="display: none;">
@@ -608,7 +616,6 @@
       </div>
     </main>
 
-    <!-- Composer / Input -->
     <section class="composer">
       <div class="composer-main">
         <div class="composer-textarea">
@@ -804,13 +811,12 @@
       applySearchAndRender();
     }
 
-    // ===== THEME HANDLING =====
     function applyThemesFromStorage() {
       const app = document.getElementById("appRoot");
       const moodSelect = document.getElementById("moodSelect");
       const cardSelect = document.getElementById("cardStyleSelect");
 
-      const savedMood = localStorage.getItem(MOOD_KEY) || "deepspace";
+      const savedMood = localStorage.getItem(MOOD_KEY) || "ouroboros";
       const savedCards = localStorage.getItem(CARD_STYLE_KEY) || "glass";
 
       app.classList.remove("mood-deepspace", "mood-aurora", "mood-parchment", "mood-ouroboros");
@@ -838,7 +844,6 @@
       });
     }
 
-    // ===== EVENT LISTENERS =====
     document.getElementById("saveBtn").addEventListener("click", handleSave);
 
     document.getElementById("quoteText").addEventListener("keydown", (e) => {
@@ -852,7 +857,6 @@
       applySearchAndRender();
     });
 
-    // Init
     setupThemeListeners();
     applyThemesFromStorage();
     applySearchAndRender();
